@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEEXSTORE - Streetwear Brand</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="icon-btn" id="searchBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="nav-right">
+            <a href="https://t.me/fleex_season" target="_blank" class="icon-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                </svg>
+            </a>
+            <a href="https://www.tiktok.com/@flex_season" target="_blank" class="icon-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+            </a>
+            <button class="icon-btn cart-btn" id="cartBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Поиск модал -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-content">
+            <button class="close-btn" id="closeSearch">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <input type="text" id="searchInput" placeholder="Поиск товаров..." class="search-input">
+            <div id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Корзина -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <button class="close-btn" id="closeCart">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <h2>Корзина</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <span>Итого:</span>
+                <span id="cartTotal" class="total-price">0₽</span>
+            </div>
+            <button class="buy-btn" id="checkoutBtn">Купить</button>
+        </div>
+    </div>
+
+    <!-- Модал товара -->
+    <div class="product-modal" id="productModal">
+        <div class="product-modal-content">
+            <button class="close-btn" id="closeProduct">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="product-modal-body">
+                <div class="product-gallery">
+                    <div class="gallery-main">
+                        <img id="modalMainImage" src="" alt="">
+                    </div>
+                    <div class="gallery-thumbs" id="galleryThumbs"></div>
+                </div>
+                <div class="product-info">
+                    <h2 id="modalProductName"></h2>
+                    <p class="product-price" id="modalProductPrice"></p>
+                    <div class="size-info">
+                        <button class="size-info-btn" id="sizeInfoBtn">О размерах</button>
+                        <div class="size-info-text" id="sizeInfoText">
+                            Пожалуйста, оставьте свои замеры (длина, полупояс, рост, вес) в заявке о покупке, она находится в корзине, спасибо!
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" id="addToCartBtn">В корзину</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модал оформления заказа -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-content">
+            <button class="close-btn" id="closeCheckout">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <h2>Оформление заказа</h2>
+            <form id="orderForm">
+                <input type="text" name="fullName" placeholder="ФИО" required>
+                <input type="text" name="telegram" placeholder="Telegram" required>
+                <input type="tel" name="phone" placeholder="Номер телефона" required>
+                <textarea name="measurements" placeholder="Ваши замеры (длина, полупояс, рост, вес)" required></textarea>
+                <button type="submit" class="order-btn">Заказать</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero секция -->
+    <section class="hero">
+        <div class="logo-container">
+            <h1 class="logo">FLEEXSTORE</h1>
+            <div class="blood-effect"></div>
+        </div>
+    </section>
+
+    <!-- Секция Jeans -->
+    <section class="products-section" id="jeans-section">
+        <h2 class="section-title">Jeans</h2>
+        <div class="products-grid" id="jeansGrid"></div>
+        
+        <!-- Кнопка "Сделать на заказ" -->
+        <div class="custom-order-container">
+            <a href="https://t.me/flex_sn?text=Здравствуйте,%20опишите%20какую%20бы%20вещь%20вы%20хотели?" 
+               target="_blank" 
+               class="custom-order-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    <line x1="9" y1="10" x2="15" y2="10"></line>
+                    <line x1="12" y1="7" x2="12" y2="13"></line>
+                </svg>
+                <span>Сделать на заказ</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Секция Zip-Hoodie -->
+    <section class="products-section" id="zip-hoodie-section">
+        <h2 class="section-title">Zip-Hoodie</h2>
+        <div class="products-grid" id="zipHoodieGrid"></div>
+    </section>
+
+    <!-- Админ панель (скрыта по умолчанию) -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-content">
+            <button class="close-btn" id="closeAdmin" style="position: absolute; top: 20px; right: 20px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <h2>Админ панель</h2>
+            <div class="admin-stats">
+                <h3>Статистика продаж</h3>
+                <div id="salesStats"></div>
+            </div>
+            <div class="admin-products">
+                <h3>Управление товарами</h3>
+                <button class="admin-btn" id="addProductBtn">Добавить товар</button>
+                <div id="adminProductsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модал добавления товара -->
+    <div class="product-add-modal" id="productAddModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 4000; align-items: center; justify-content: center;">
+        <div class="product-add-content" style="background: var(--dark-bg); padding: 40px; border-radius: 20px; max-width: 600px; width: 90%; border: 1px solid var(--border-color);">
+            <button class="close-btn" id="closeProductAdd">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <h2 style="font-family: 'Bebas Neue', cursive; font-size: 32px; margin-bottom: 30px; color: var(--primary-red);">Добавить товар</h2>
+            <form id="addProductForm">
+                <input type="text" name="productName" placeholder="Название товара" required style="width: 100%; padding: 15px; background: var(--black); border: 2px solid var(--border-color); border-radius: 8px; color: var(--light-text); margin-bottom: 15px; font-size: 14px;">
+                <input type="number" name="productPrice" placeholder="Цена (₽)" required style="width: 100%; padding: 15px; background: var(--black); border: 2px solid var(--border-color); border-radius: 8px; color: var(--light-text); margin-bottom: 15px; font-size: 14px;">
+                <select name="productCategory" required style="width: 100%; padding: 15px; background: var(--black); border: 2px solid var(--border-color); border-radius: 8px; color: var(--light-text); margin-bottom: 15px; font-size: 14px;">
+                    <option value="">Выберите категорию</option>
+                    <option value="jeans">Jeans</option>
+                    <option value="zip-hoodie">Zip-Hoodie</option>
+                </select>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 10px; color: var(--gray-text);">Фото 1 (основное):</label>
+                    <input type="file" name="productImage1" accept="image/*" required style="width: 100%; padding: 10px; background: var(--black); border: 2px solid var(--border-color); border-radius: 8px; color: var(--light-text); margin-bottom: 10px;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 10px; color: var(--gray-text);">Фото 2 (на модели):</label>
+                    <input type="file" name="productImage2" accept="image/*" required style="width: 100%; padding: 10px; background: var(--black); border: 2px solid var(--border-color); border-radius: 8px; color: var(--light-text); margin-bottom: 10px;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 10px; color: var(--gray-text);">Фото 3 (детали):</label>
+                    <input type="file" name="productImage3" accept="image/*" required style="width: 100%; padding: 10px; background: var(--black); border: 2px solid var(--border-color); border-radius: 8px; color: var(--light-text); margin-bottom: 10px;">
+                </div>
+                <button type="submit" class="admin-btn" style="width: 100%; padding: 18px; background: var(--primary-red); border: none; border-radius: 12px; color: white; font-size: 18px; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 2px;">Добавить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Кнопка входа в админ панель (только для разработки) -->
+    <button class="admin-login" id="adminLoginBtn">Admin</button>
+
+    <!-- Supabase SDK -->
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+
+        // ✅ ВАШИ ДАННЫЕ SUPABASE
+        const SUPABASE_URL = 'https://toknpgdalochizmwmgvm.supabase.co'
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRva25wZ2RhbG9jaGl6bXdtZ3ZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAwNDg3MDgsImV4cCI6MjA4NTYyNDcwOH0.76P5JRi67BK_7wR3Ms5qsnda4jgOo9UkhYjhfgxwT8M'
+
+        // Инициализация Supabase
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+
+        // Делаем Supabase доступным глобально
+        window.supabase = supabase
+
+        console.log('✅ Supabase инициализирован')
+        console.log('🔗 URL:', SUPABASE_URL)
+        console.log('🔑 Ключ подключен')
+    </script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
